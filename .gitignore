@@ -1,0 +1,34 @@
+# Výstupy sestavení
+bin/
+obj/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Vygenerované výpisy (Export_for_AI.ps1)
+/AI_Context/
+
+# Interní poznámky a data webu (zůstávají jen lokálně)
+CodeReview.md
+CODE_REVIEW.md
+Roadmap.md
+/seznamwebmaster-project.recipe.json
+
+# Data aplikace a tajné údaje
+App_Data/
+*.db
+*.log
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+.claude/settings.local.json
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,297 @@
+# Czech translations for PV.SeznamWebmaster
+msgid ""
+msgstr ""
+"Plural-Forms: nplurals=4; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 3;\n"
+"Project-Id-Version: PV.SeznamWebmaster 3.0.1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Czech\n"
+"Language: cs_CZ\n"
+"PO-Revision-Date: 2026-12-20 12:00\n"
+
+# Admin menu
+msgctxt "PV.SeznamWebmaster.AdminMenu"
+msgid "Tools"
+msgstr "Nástroje"
+
+msgctxt "PV.SeznamWebmaster.AdminMenu"
+msgid "Analytics"
+msgstr "Analytika"
+
+msgctxt "PV.SeznamWebmaster.AdminMenu"
+msgid "Seznam Webmaster"
+msgstr "Seznam Webmaster"
+
+msgctxt "PV.SeznamWebmaster.AdminMenu"
+msgid "Dashboard"
+msgstr "Přehled"
+
+msgctxt "PV.SeznamWebmaster.AdminMenu"
+msgid "Settings"
+msgstr "Nastavení"
+
+# AdminController
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "Enter an absolute URL starting with http:// or https://."
+msgstr "Zadejte úplnou adresu začínající http:// nebo https://."
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "The URL does not belong to this site ({0}). Only addresses of this site can be submitted."
+msgstr "Adresa nepatří k tomuto webu ({0}). Odesílat lze jen adresy tohoto webu."
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "The URL was submitted to Seznam for indexing."
+msgstr "Adresa byla odeslána Seznamu k indexaci."
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "No sitemaps were found."
+msgstr "Nebyly nalezeny žádné sitemapy."
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "The sitemaps were processed, {0} URL(s) were submitted for indexing."
+msgstr "Sitemapy byly zpracovány. Počet adres odeslaných k indexaci: {0}."
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "Submitting the URL failed: {0}"
+msgstr "Odeslání adresy selhalo: {0}"
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "The sitemaps contain no addresses of this site."
+msgstr "Sitemapy neobsahují žádné adresy tohoto webu."
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "{0} URL(s) were submitted, but {1} sitemap(s) failed: {2}"
+msgstr "Počet odeslaných adres: {0}. Počet sitemap, které se nepodařilo zpracovat: {1}. Důvod: {2}"
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "Processing the sitemaps failed: {0}"
+msgstr "Zpracování sitemap selhalo: {0}"
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "The IndexNow key is not set in the settings."
+msgstr "V nastavení není vyplněný klíč IndexNow."
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "There is no valid address of this site to submit."
+msgstr "Není k odeslání žádná platná adresa tohoto webu."
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "Seznam rejected the request as invalid (HTTP 400)."
+msgstr "Seznam odmítl požadavek jako neplatný (HTTP 400)."
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "Seznam could not verify the IndexNow key (HTTP 403). Check that the address {0} opens and shows the key."
+msgstr "Seznam neověřil klíč IndexNow (HTTP 403). Zkontrolujte, že se adresa {0} otevře a zobrazí klíč."
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "Seznam rejected the addresses because they do not belong to the site of the key (HTTP 422)."
+msgstr "Seznam odmítl adresy, protože nepatří k webu, pro který platí klíč (HTTP 422)."
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "Seznam is receiving too many requests (HTTP 429). Try again later."
+msgstr "Seznam dostává příliš mnoho požadavků (HTTP 429). Zkuste to později."
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "Seznam could not be reached. Try again later."
+msgstr "Seznam není dostupný. Zkuste to později."
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "The sitemap could not be downloaded or read."
+msgstr "Sitemapu se nepodařilo stáhnout nebo přečíst."
+
+msgctxt "PV.SeznamWebmaster.Controllers.AdminController"
+msgid "Seznam returned an error (HTTP {0})."
+msgstr "Seznam vrátil chybu (HTTP {0})."
+
+# Views/SeznamWebmasterSettings.Edit.cshtml
+msgctxt "PV.SeznamWebmaster.Views.SeznamWebmasterSettings.Edit"
+msgid "Seznam Webmaster"
+msgstr "Seznam Webmaster"
+
+msgctxt "PV.SeznamWebmaster.Views.SeznamWebmasterSettings.Edit"
+msgid "Verification code (meta tag)"
+msgstr "Ověřovací kód (meta tag)"
+
+msgctxt "PV.SeznamWebmaster.Views.SeznamWebmasterSettings.Edit"
+msgid "Verification code from Seznam Webmaster. The site adds it as the meta tag seznam-wmt to the head of every page."
+msgstr "Ověřovací kód ze Seznam Webmaster. Web ho vloží jako meta tag seznam-wmt do hlavičky každé stránky."
+
+msgctxt "PV.SeznamWebmaster.Views.SeznamWebmasterSettings.Edit"
+msgid "Seznam Reporter API key"
+msgstr "API klíč Seznam Reporter"
+
+msgctxt "PV.SeznamWebmaster.Views.SeznamWebmasterSettings.Edit"
+msgid "Saved – leave empty to keep it"
+msgstr "Uložen – pro ponechání nechte prázdné"
+
+msgctxt "PV.SeznamWebmaster.Views.SeznamWebmasterSettings.Edit"
+msgid "API key from Seznam Webmaster (section API). It is used to read indexing statistics. Once saved, it is not displayed again."
+msgstr "API klíč ze Seznam Webmaster (sekce API). Slouží ke čtení statistik indexace. Po uložení se už nezobrazuje."
+
+msgctxt "PV.SeznamWebmaster.Views.SeznamWebmasterSettings.Edit"
+msgid "Remove the saved API key"
+msgstr "Smazat uložený API klíč"
+
+msgctxt "PV.SeznamWebmaster.Views.SeznamWebmasterSettings.Edit"
+msgid "IndexNow key"
+msgstr "Klíč IndexNow"
+
+msgctxt "PV.SeznamWebmaster.Views.SeznamWebmasterSettings.Edit"
+msgid "Any string of 8 to 128 characters (letters without diacritics, digits, hyphen), or click Generate. The site publishes it at the address /KEY.txt so that Seznam can verify the submitted URLs. The key is saved with the Save button."
+msgstr "Libovolný řetězec o délce 8 až 128 znaků (písmena bez diakritiky, číslice, pomlčka), nebo klikněte na Vygenerovat. Web ho zveřejní na adrese /KLÍČ.txt, aby Seznam mohl ověřit odeslané adresy. Klíč se uloží tlačítkem Uložit."
+
+msgctxt "PV.SeznamWebmaster.Views.SeznamWebmasterSettings.Edit"
+msgid "Submit URLs for indexing automatically"
+msgstr "Automaticky odesílat adresy k indexaci"
+
+msgctxt "PV.SeznamWebmaster.Views.SeznamWebmasterSettings.Edit"
+msgid "When content with a URL (Autoroute) is published, unpublished or deleted, its address is sent to Seznam via IndexNow. Requires the IndexNow key."
+msgstr "Při publikování, zrušení publikace nebo smazání obsahu s adresou (Autoroute) se jeho adresa odešle Seznamu přes IndexNow. Vyžaduje klíč IndexNow."
+
+# Views/Admin/Index.cshtml
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Seznam Webmaster – Dashboard"
+msgstr "Seznam Webmaster – přehled"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "The Seznam Reporter API key is not set, statistics cannot be loaded."
+msgstr "Není vyplněný API klíč Seznam Reporter, statistiky nelze načíst."
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Open the settings"
+msgstr "Otevřít nastavení"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Development mode:"
+msgstr "Režim vývoje:"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Sample data is shown."
+msgstr "Zobrazují se ukázková data."
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Show data from Seznam"
+msgstr "Zobrazit data ze Seznamu"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Show sample data"
+msgstr "Zobrazit ukázková data"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Seznam rejected the API key (HTTP {0}). Check the Seznam Reporter API key in the settings."
+msgstr "Seznam odmítl API klíč (HTTP {0}). Zkontrolujte API klíč Seznam Reporter v nastavení."
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Seznam Reporter API could not be reached. Try again later."
+msgstr "Seznam Reporter API není dostupné. Zkuste to později."
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Seznam Reporter API returned an unexpected response."
+msgstr "Seznam Reporter API vrátilo neočekávanou odpověď."
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Seznam Reporter API returned an error (HTTP {0})."
+msgstr "Seznam Reporter API vrátilo chybu (HTTP {0})."
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Response from Seznam: {0}"
+msgstr "Odpověď Seznamu: {0}"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Current state of the site"
+msgstr "Aktuální stav webu"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Page type"
+msgstr "Typ stránek"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Number of pages"
+msgstr "Počet stránek"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Discovered by the robot"
+msgstr "Objevené robotem"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Stored in the robot database"
+msgstr "Uložené v databázi robota"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "In the index"
+msgstr "V indexu"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "With a redirect"
+msgstr "S přesměrováním"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "With an error"
+msgstr "S chybou"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Development of the site over time"
+msgstr "Vývoj webu v čase"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "No data is available yet."
+msgstr "Zatím nejsou k dispozici žádná data."
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "IndexNow – submit a URL"
+msgstr "IndexNow – odeslat adresu"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "The IndexNow key is not set, URLs cannot be submitted."
+msgstr "Není vyplněný klíč IndexNow, adresy nelze odesílat."
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "https://… URL to submit"
+msgstr "https://… adresa k odeslání"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Submit"
+msgstr "Odeslat"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "IndexNow – submit sitemaps"
+msgstr "IndexNow – odeslat sitemapy"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Submits all page addresses from the sitemaps of the Sitemaps module ({0} sitemap(s))."
+msgstr "Odešle všechny adresy stránek ze sitemap modulu Sitemaps (počet sitemap: {0})."
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Submit all sitemaps"
+msgstr "Odeslat všechny sitemapy"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "The API key is valid, but Seznam has no data for the site yet. For a newly verified site this takes several days."
+msgstr "API klíč je platný, Seznam pro web zatím nemá data. U nově ověřeného webu to trvá i několik dní."
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Data loaded from Seznam: {0}"
+msgstr "Data načtena ze Seznamu: {0}"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "from cache, refreshed every hour"
+msgstr "z mezipaměti, obnovuje se každou hodinu"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Refresh"
+msgstr "Obnovit"
+
+msgctxt "PV.SeznamWebmaster.Views.SeznamWebmasterSettings.Edit"
+msgid "Generate"
+msgstr "Vygenerovat"
+
+msgctxt "PV.SeznamWebmaster.Views.SeznamWebmasterSettings.Edit"
+msgid "Replace the current IndexNow key with a new one? Seznam will then verify the new key and reject the old one."
+msgstr "Nahradit současný klíč IndexNow novým? Seznam pak bude ověřovat nový klíč a starý odmítne."
+
+msgctxt "PV.SeznamWebmaster.Views.SeznamWebmasterSettings.Edit"
+msgid "Generate a new IndexNow key"
+msgstr "Vygenerovat nový klíč IndexNow"
+
+msgctxt "PV.SeznamWebmaster.Views.SeznamWebmasterSettings.Edit"
+msgid "Cancel"
+msgstr "Zrušit"

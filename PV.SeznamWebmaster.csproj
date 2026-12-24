@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+		<AssemblyName>PV.SeznamWebmaster</AssemblyName>
+		<RootNamespace>PV.SeznamWebmaster</RootNamespace>
+		<Product>PV.SeznamWebmaster</Product>
+		<Version>3.0.1</Version>
+		<AssemblyVersion>3.0.1.0</AssemblyVersion>
+		<FileVersion>3.0.1.0</FileVersion>
+		<InformationalVersion>3.0.1</InformationalVersion>
+
+		<Company>Patrik Volka</Company>
+		<Authors>Patrik Volka</Authors>
+		<Copyright>Copyright © 2023 - 2026 Patrik Volka</Copyright>
+		<Description>OrchardCore modul pro Seznam Webmaster: ověřovací meta tag, statistiky indexace ze Seznam Reporter API a okamžitá indexace přes protokol IndexNow.</Description>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- AdminAttribute: meta tag se nevkládá do administrace -->
+		<PackageReference Include="OrchardCore.Admin.Abstractions" Version="3.0.1" />
+		<!-- AutoroutePart: adresa publikované položky pro automatické odeslání do IndexNow -->
+		<PackageReference Include="OrchardCore.Autoroute.Core" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.ContentManagement" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.DisplayManagement" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.Module.Targets" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.Navigation.Core" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.ResourceManagement" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.Settings" Version="3.0.1" />
+		<!-- ISitemapManager: hromadné odeslání sitemap z OrchardCore.Sitemaps -->
+		<PackageReference Include="OrchardCore.Sitemaps.Abstractions" Version="3.0.1" />
+	</ItemGroup>
+
+</Project>

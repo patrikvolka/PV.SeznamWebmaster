@@ -1,0 +1,48 @@
+﻿@model SeznamWebmasterSettingsViewModel
+
+<h3>@T["Seznam Webmaster"]</h3>
+
+<div class="mb-3">
+    <label asp-for="VerificationCode" class="form-label">@T["Verification code (meta tag)"]</label>
+    <input asp-for="VerificationCode" class="form-control" autocomplete="off" />
+    <span class="hint">@T["Verification code from Seznam Webmaster. The site adds it as the meta tag seznam-wmt to the head of every page."]</span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ApiKey" class="form-label">@T["Seznam Reporter API key"]</label>
+    <input asp-for="ApiKey" class="form-control" type="password" autocomplete="new-password" placeholder="@(Model.HasApiKey ? T["Saved – leave empty to keep it"].Value : string.Empty)" />
+    <span class="hint">@T["API key from Seznam Webmaster (section API). It is used to read indexing statistics. Once saved, it is not displayed again."]</span>
+    @if (Model.HasApiKey)
+    {
+        <div class="form-check mt-2">
+            <input asp-for="ClearApiKey" class="form-check-input" type="checkbox" />
+            <label asp-for="ClearApiKey" class="form-check-label">@T["Remove the saved API key"]</label>
+        </div>
+    }
+</div>
+
+<div class="mb-3">
+    <label asp-for="IndexNowKey" class="form-label">@T["IndexNow key"]</label>
+    <div class="input-group">
+        <input asp-for="IndexNowKey" class="form-control" autocomplete="off" spellcheck="false" />
+        <button type="button" class="btn btn-outline-secondary"
+                data-pv-generate-key="@Html.IdFor(m => m.IndexNowKey)"
+                data-pv-confirm-title="@T["Generate a new IndexNow key"]"
+                data-pv-confirm="@T["Replace the current IndexNow key with a new one? Seznam will then verify the new key and reject the old one."]"
+                data-pv-confirm-ok="@T["Generate"]"
+                data-pv-confirm-cancel="@T["Cancel"]">
+            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> @T["Generate"]
+        </button>
+    </div>
+    <span asp-validation-for="IndexNowKey" class="text-danger"></span>
+    <span class="hint">@T["Any string of 8 to 128 characters (letters without diacritics, digits, hyphen), or click Generate. The site publishes it at the address /KEY.txt so that Seznam can verify the submitted URLs. The key is saved with the Save button."]</span>
+</div>
+<script asp-name="@ResourceManagementOptionsConfiguration.SettingsResourceName" at="Foot"></script>
+
+<div class="mb-3">
+    <div class="form-check">
+        <input asp-for="AutoIndexEnabled" class="form-check-input" type="checkbox" />
+        <label asp-for="AutoIndexEnabled" class="form-check-label">@T["Submit URLs for indexing automatically"]</label>
+        <span class="hint d-block">@T["When content with a URL (Autoroute) is published, unpublished or deleted, its address is sent to Seznam via IndexNow. Requires the IndexNow key."]</span>
+    </div>
+</div>

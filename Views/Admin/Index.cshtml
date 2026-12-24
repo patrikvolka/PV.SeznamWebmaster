@@ -1,0 +1,225 @@
+@model SeznamWebmasterStatsViewModel
+@using System.Text.Json
+@using PV.SeznamWebmaster.Services
+
+@{
+    ViewData["Title"] = T["Seznam Webmaster – Dashboard"].Value;
+
+    var dates = new List<string>();
+    var discoveredValues = new List<int>();
+    var storedValues = new List<int>();
+    var indexedValues = new List<int>();
+    var redirectedValues = new List<int>();
+    var errorValues = new List<int>();
+
+    static int ReadInt(JsonElement item, string name)
+        => item.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out var number) ? number : 0;
+
+    // Historie ze Seznam Reporter API (pole záznamů s datem)
+    if (Model.History is { ValueKind: JsonValueKind.Array } history)
+    {
+        foreach (var item in history.EnumerateArray())
+        {
+            if (!item.TryGetProperty("date", out var dateProperty) || dateProperty.ValueKind != JsonValueKind.String)
+            {
+                continue;
+            }
+
+            dates.Add(dateProperty.GetString()!);
+            discoveredValues.Add(ReadInt(item, "downloaded"));
+            storedValues.Add(ReadInt(item, "stored"));
+            indexedValues.Add(ReadInt(item, "indexed"));
+            redirectedValues.Add(ReadInt(item, "redirected"));
+            errorValues.Add(ReadInt(item, "error"));
+        }
+    }
+
+    // Ukázková data jen na vyžádání (?demo=true) ve vývojovém prostředí, aby nezakryla skutečný stav ani chybu API
+    if (Model.ShowDemoData)
+    {
+        var today = DateTime.Today;
+
+        for (var i = 30; i >= 0; i--)
+        {
+            var random = new Random(i);
+            dates.Add(today.AddDays(-i).ToString("yyyy-MM-dd"));
+            discoveredValues.Add(35);
+            storedValues.Add(30 + random.Next(0, 2));
+            indexedValues.Add(16 + random.Next(-1, 2));
+            redirectedValues.Add(0);
+            errorValues.Add(2);
+        }
+    }
+
+    var chartData = new
+    {
+        labels = dates,
+        datasets = new object[]
+        {
+            new { label = T["Discovered by the robot"].Value, data = discoveredValues, color = "#0d6efd" },
+            new { label = T["Stored in the robot database"].Value, data = storedValues, color = "#d63384" },
+            new { label = T["With an error"].Value, data = errorValues, color = "#dc3545" },
+            new { label = T["In the index"].Value, data = indexedValues, color = "#ffc107" },
+            new { label = T["With a redirect"].Value, data = redirectedValues, color = "#198754" },
+        },
+    };
+
+    if (dates.Count > 0)
+    {
+        <script asp-name="@ResourceManagementOptionsConfiguration.DashboardResourceName" at="Foot"></script>
+    }
+}
+
+<h1>@T["Seznam Webmaster – Dashboard"]</h1>
+
+@if (Model.ShowDemoData)
+{
+    <div class="alert alert-warning">
+        <strong>@T["Development mode:"]</strong> @T["Sample data is shown."]
+        <a asp-action="Index">@T["Show data from Seznam"]</a>
+    </div>
+}
+else if (!Model.HasApiKey)
+{
+    <div class="alert alert-info">
+        @T["The Seznam Reporter API key is not set, statistics cannot be loaded."]
+        <a asp-area="OrchardCore.Settings" asp-controller="Admin" asp-action="Index" asp-route-groupId="@PV.SeznamWebmaster.Drivers.SeznamWebmasterSettingsDisplayDriver.GroupId">@T["Open the settings"]</a>
+    </div>
+}
+else if (Model.ReporterError is { } error)
+{
+    <div class="alert alert-danger">
+        @switch (error.Status)
+        {
+            case ReporterApiStatus.Unauthorized:
+                @T["Seznam rejected the API key (HTTP {0}). Check the Seznam Reporter API key in the settings.", error.HttpStatusCode ?? 401]
+                break;
+            case ReporterApiStatus.NetworkError:
+                @T["Seznam Reporter API could not be reached. Try again later."]
+                break;
+            case ReporterApiStatus.InvalidResponse:
+                @T["Seznam Reporter API returned an unexpected response."]
+                break;
+            default:
+                @T["Seznam Reporter API returned an error (HTTP {0}).", error.HttpStatusCode ?? 0]
+                break;
+        }
+        @if (!string.IsNullOrEmpty(error.Detail))
+        {
+            <div class="small mt-1">@T["Response from Seznam: {0}", error.Detail]</div>
+        }
+        @if (error.Status == ReporterApiStatus.Unauthorized)
+        {
+            <a asp-area="OrchardCore.Settings" asp-controller="Admin" asp-action="Index" asp-route-groupId="@PV.SeznamWebmaster.Drivers.SeznamWebmasterSettingsDisplayDriver.GroupId">@T["Open the settings"]</a>
+        }
+    </div>
+}
+else if (Model.ReporterNoData)
+{
+    <div class="alert alert-info">
+        @T["The API key is valid, but Seznam has no data for the site yet. For a newly verified site this takes several days."]
+    </div>
+}
+
+@if (!Model.ShowDemoData && Model.RetrievedAt is { } retrievedAt)
+{
+    <p class="small text-muted">
+        @T["Data loaded from Seznam: {0}", retrievedAt.ToString("g")]
+        @if (Model.FromCache)
+        {
+            <span>(@T["from cache, refreshed every hour"])</span>
+        }
+        · <a asp-action="Index" asp-route-refresh="true">@T["Refresh"]</a>
+    </p>
+}
+
+@if (!Model.ShowDemoData && Model.DemoDataAvailable && dates.Count == 0)
+{
+    <p class="small text-muted">
+        @T["Development mode:"] <a asp-action="Index" asp-route-demo="true">@T["Show sample data"]</a>
+    </p>
+}
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="card-title mb-0">@T["Current state of the site"]</h5>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-sm table-hover mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-3">@T["Page type"]</th>
+                    <th class="text-end pe-3" style="width: 200px;">@T["Number of pages"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ps-3">@T["Discovered by the robot"]</td>
+                    <td class="text-end pe-3">@discoveredValues.LastOrDefault()</td>
+                </tr>
+                <tr>
+                    <td class="ps-3">@T["Stored in the robot database"]</td>
+                    <td class="text-end pe-3">@storedValues.LastOrDefault()</td>
+                </tr>
+                <tr>
+                    <td class="ps-3">@T["In the index"]</td>
+                    <td class="text-end pe-3">@indexedValues.LastOrDefault()</td>
+                </tr>
+                <tr>
+                    <td class="ps-3">@T["With a redirect"]</td>
+                    <td class="text-end pe-3">@redirectedValues.LastOrDefault()</td>
+                </tr>
+                <tr>
+                    <td class="ps-3">@T["With an error"]</td>
+                    <td class="text-end pe-3">@errorValues.LastOrDefault()</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="card-title mb-0">@T["Development of the site over time"]</h5>
+    </div>
+    <div class="card-body">
+        @if (dates.Count > 0)
+        {
+            <div style="height: 400px;"><canvas id="pv-seznam-history-chart"></canvas></div>
+            <script type="application/json" id="pv-seznam-history-data">@Html.Raw(JsonSerializer.Serialize(chartData).Replace("<", "\\u003c"))</script>
+        }
+        else
+        {
+            <div class="alert alert-info mb-0">@T["No data is available yet."]</div>
+        }
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">@T["IndexNow – submit a URL"]</div>
+            <div class="card-body">
+                @if (!Model.HasIndexNowKey)
+                {
+                    <p class="text-warning">@T["The IndexNow key is not set, URLs cannot be submitted."]</p>
+                }
+                <form asp-action="ForceIndex" method="post" class="d-flex gap-2">
+                    <input type="url" name="url" class="form-control form-control-sm" placeholder="@T["https://… URL to submit"]" required />
+                    <button type="submit" class="btn btn-sm btn-primary" disabled="@(!Model.HasIndexNowKey)">@T["Submit"]</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">@T["IndexNow – submit sitemaps"]</div>
+            <div class="card-body">
+                <p>@T["Submits all page addresses from the sitemaps of the Sitemaps module ({0} sitemap(s)).", Model.SitemapCount]</p>
+                <form asp-action="SubmitAllSitemaps" method="post">
+                    <button type="submit" class="btn btn-sm btn-primary" disabled="@(!Model.HasIndexNowKey || Model.SitemapCount == 0)">@T["Submit all sitemaps"]</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
