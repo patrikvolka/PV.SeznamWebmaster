@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using PV.SeznamWebmaster.Services;
+﻿using PV.SeznamWebmaster.Services;
 
 namespace PV.SeznamWebmaster.ViewModels;
 
@@ -9,14 +8,19 @@ namespace PV.SeznamWebmaster.ViewModels;
 public sealed class SeznamWebmasterStatsViewModel
 {
     /// <summary>
-    /// Souhrn webu ze Seznam Reporter API, nebo <c>null</c>, když není API klíč, data nebo volání selhalo.
+    /// Aktuální počty stránek webu ze Seznam Reporter API, nebo <c>null</c>, když není API klíč, data nebo volání selhalo.
     /// </summary>
-    public JsonElement? Summary { get; set; }
+    public ReporterCounts? Current { get; set; }
 
     /// <summary>
-    /// Historie počtu dokumentů ze Seznam Reporter API (pole záznamů s datem), nebo <c>null</c>.
+    /// Adresy stránek s chybou (vzorek od Seznamu, může jich být méně než <see cref="ReporterCounts.Error"/>).
     /// </summary>
-    public JsonElement? History { get; set; }
+    public IReadOnlyList<string> ErrorUrls { get; set; } = [];
+
+    /// <summary>
+    /// Historie počtu dokumentů ze Seznam Reporter API seřazená podle data (prázdná, když data nejsou).
+    /// </summary>
+    public IReadOnlyList<ReporterHistoryEntry> History { get; set; } = [];
 
     /// <summary>
     /// Chyba volání Seznam Reporter API, kterou má administrátor vidět (odmítnutý klíč, chyba API, nedostupnost),

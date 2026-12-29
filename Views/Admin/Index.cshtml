@@ -5,66 +5,44 @@
 @{
     ViewData["Title"] = T["Seznam Webmaster – Dashboard"].Value;
 
-    var dates = new List<string>();
-    var discoveredValues = new List<int>();
-    var storedValues = new List<int>();
-    var indexedValues = new List<int>();
-    var redirectedValues = new List<int>();
-    var errorValues = new List<int>();
-
-    static int ReadInt(JsonElement item, string name)
-        => item.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out var number) ? number : 0;
-
-    // Historie ze Seznam Reporter API (pole záznamů s datem)
-    if (Model.History is { ValueKind: JsonValueKind.Array } history)
-    {
-        foreach (var item in history.EnumerateArray())
-        {
-            if (!item.TryGetProperty("date", out var dateProperty) || dateProperty.ValueKind != JsonValueKind.String)
-            {
-                continue;
-            }
-
-            dates.Add(dateProperty.GetString()!);
-            discoveredValues.Add(ReadInt(item, "downloaded"));
-            storedValues.Add(ReadInt(item, "stored"));
-            indexedValues.Add(ReadInt(item, "indexed"));
-            redirectedValues.Add(ReadInt(item, "redirected"));
-            errorValues.Add(ReadInt(item, "error"));
-        }
-    }
+    // Historie a aktuální stav ze Seznam Reporter API
+    var history = Model.History;
+    var current = Model.Current;
 
     // Ukázková data jen na vyžádání (?demo=true) ve vývojovém prostředí, aby nezakryla skutečný stav ani chybu API
     if (Model.ShowDemoData)
     {
         var today = DateTime.Today;
 
-        for (var i = 30; i >= 0; i--)
+        history = Enumerable.Range(0, 31).Select(day =>
         {
+            var i = 30 - day;
             var random = new Random(i);
-            dates.Add(today.AddDays(-i).ToString("yyyy-MM-dd"));
-            discoveredValues.Add(35);
-            storedValues.Add(30 + random.Next(0, 2));
-            indexedValues.Add(16 + random.Next(-1, 2));
-            redirectedValues.Add(0);
-            errorValues.Add(2);
-        }
+
+            return new ReporterHistoryEntry(
+                today.AddDays(-i).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
+                new ReporterCounts(35, 30 + random.Next(0, 2), 16 + random.Next(-1, 2), 0, 2));
+        }).ToList();
+        current = history[^1].Counts;
     }
+
+    // Chybějící hodnota se nesmí tvářit jako nula
+    static string FormatCount(int? count) => count?.ToString() ?? "–";
 
     var chartData = new
     {
-        labels = dates,
+        labels = history.Select(e => e.Date),
         datasets = new object[]
         {
-            new { label = T["Discovered by the robot"].Value, data = discoveredValues, color = "#0d6efd" },
-            new { label = T["Stored in the robot database"].Value, data = storedValues, color = "#d63384" },
-            new { label = T["With an error"].Value, data = errorValues, color = "#dc3545" },
-            new { label = T["In the index"].Value, data = indexedValues, color = "#ffc107" },
-            new { label = T["With a redirect"].Value, data = redirectedValues, color = "#198754" },
+            new { label = T["Discovered by the robot"].Value, data = history.Select(e => e.Counts.Discovered), color = "#0d6efd" },
+            new { label = T["Stored in the robot database"].Value, data = history.Select(e => e.Counts.Stored), color = "#d63384" },
+            new { label = T["With an error"].Value, data = history.Select(e => e.Counts.Error), color = "#dc3545" },
+            new { label = T["In the index"].Value, data = history.Select(e => e.Counts.Indexed), color = "#ffc107" },
+            new { label = T["With a redirect"].Value, data = history.Select(e => e.Counts.Redirected), color = "#198754" },
         },
     };
 
-    if (dates.Count > 0)
+    if (history.Count > 0)
     {
         <script asp-name="@ResourceManagementOptionsConfiguration.DashboardResourceName" at="Foot"></script>
     }
@@ -133,7 +111,7 @@ else if (Model.ReporterNoData)
     </p>
 }
 
-@if (!Model.ShowDemoData && Model.DemoDataAvailable && dates.Count == 0)
+@if (!Model.ShowDemoData && Model.DemoDataAvailable && history.Count == 0)
 {
     <p class="small text-muted">
         @T["Development mode:"] <a asp-action="Index" asp-route-demo="true">@T["Show sample data"]</a>
@@ -155,23 +133,23 @@ else if (Model.ReporterNoData)
             <tbody>
                 <tr>
                     <td class="ps-3">@T["Discovered by the robot"]</td>
-                    <td class="text-end pe-3">@discoveredValues.LastOrDefault()</td>
+                    <td class="text-end pe-3">@FormatCount(current?.Discovered)</td>
                 </tr>
                 <tr>
                     <td class="ps-3">@T["Stored in the robot database"]</td>
-                    <td class="text-end pe-3">@storedValues.LastOrDefault()</td>
+                    <td class="text-end pe-3">@FormatCount(current?.Stored)</td>
                 </tr>
                 <tr>
                     <td class="ps-3">@T["In the index"]</td>
-                    <td class="text-end pe-3">@indexedValues.LastOrDefault()</td>
+                    <td class="text-end pe-3">@FormatCount(current?.Indexed)</td>
                 </tr>
                 <tr>
                     <td class="ps-3">@T["With a redirect"]</td>
-                    <td class="text-end pe-3">@redirectedValues.LastOrDefault()</td>
+                    <td class="text-end pe-3">@FormatCount(current?.Redirected)</td>
                 </tr>
                 <tr>
                     <td class="ps-3">@T["With an error"]</td>
-                    <td class="text-end pe-3">@errorValues.LastOrDefault()</td>
+                    <td class="text-end pe-3">@FormatCount(current?.Error)</td>
                 </tr>
             </tbody>
         </table>
@@ -183,7 +161,7 @@ else if (Model.ReporterNoData)
         <h5 class="card-title mb-0">@T["Development of the site over time"]</h5>
     </div>
     <div class="card-body">
-        @if (dates.Count > 0)
+        @if (history.Count > 0)
         {
             <div style="height: 400px;"><canvas id="pv-seznam-history-chart"></canvas></div>
             <script type="application/json" id="pv-seznam-history-data">@Html.Raw(JsonSerializer.Serialize(chartData).Replace("<", "\\u003c"))</script>
@@ -223,3 +201,22 @@ else if (Model.ReporterNoData)
         </div>
     </div>
 </div>
+
+@if (Model.ErrorUrls.Count > 0)
+{
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">@T["Pages with an error"]</h5>
+        </div>
+        <ul class="list-group list-group-flush overflow-auto" style="max-height: 400px;">
+            @foreach (var url in Model.ErrorUrls)
+            {
+                <li class="list-group-item py-1 text-break"><a href="@url" target="_blank" rel="noopener noreferrer">@url</a></li>
+            }
+        </ul>
+        @if (current?.Error > Model.ErrorUrls.Count)
+        {
+            <div class="card-footer small text-muted">@T["Seznam provides only a sample: {0} of {1} addresses are shown.", Model.ErrorUrls.Count, current.Error]</div>
+        }
+    </div>
+}

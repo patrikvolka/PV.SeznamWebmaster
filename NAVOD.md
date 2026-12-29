@@ -53,6 +53,8 @@ Otevřete **Nástroje → Analytika → Seznam Webmaster → Přehled**.
 - **Aktuální stav webu**: počet stránek objevených robotem, uložených v databázi robota, v indexu (ve výsledcích
   hledání), s přesměrováním a s chybou.
 - **Vývoj webu v čase**: graf týchž hodnot po dnech. Najetím myši na graf zobrazíte hodnoty pro konkrétní den.
+- **Stránky s chybou**: na konci přehledu, adresy, které Seznam hlásí jako chybné. Zobrazí se, jen když nějaké jsou. Kliknutím
+  stránku otevřete.
 
 Pokud se nahoře zobrazí modré upozornění „API klíč je platný, Seznam pro web zatím nemá data“, je nastavení
 v pořádku, jen Seznam pro web ještě nic nenasbíral. U nově ověřených webů to trvá i několik dní.

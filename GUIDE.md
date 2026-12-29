@@ -48,7 +48,7 @@ If you use scheduled publishing or the website runs behind a proxy, also fill in
 
 Everything is in **Tools → Analytics → Seznam Webmaster → Dashboard**.
 
-- **View statistics.** The table shows the current state and the chart shows the development over time. Data is loaded at most once an hour; **Refresh** loads it immediately. For a newly verified website, it can take several days before Seznam has any data.
+- **View statistics.** The table shows the current state and the chart shows the development over time. Pages that Seznam reports as having an error are listed at the bottom. Data is loaded at most once an hour; **Refresh** loads it immediately. For a newly verified website, it can take several days before Seznam has any data.
 - **Submit one page.** Enter its full URL in **IndexNow – submit a URL** and click **Submit**. Only pages of your own website are accepted.
 - **Submit the whole website.** Click **Submit all sitemaps**. Do this once after launch or a major change, not repeatedly.
 

@@ -111,7 +111,9 @@ resolver, at most 50,000,000 characters). Sitemap indexes are skipped.
 
 `GET https://reporter.seznam.cz/wm-api/web` (summary) and `…/web/documents-history` (history) run concurrently. The
 result is kept in `IMemoryCache` for one hour under a key made of the tenant name and a fingerprint of the API key.
-Errors are not cached. The API requires the key in the query string, so request URLs are never logged by the module.
+Errors are not cached. `ReporterCounts` reads the current state from `documents.{category}.count` in the summary (falling
+back to the last history record) and the chart from `counts` in each history record. Pages with an error are listed from
+`documents.error.urls` in the summary (a sample provided by Seznam). The API requires the key in the query string, so request URLs are never logged by the module.
 
 ### Base URL
 
@@ -144,9 +146,6 @@ The theme must render `<resources type="Meta" />`, otherwise the verification me
 
 ## 8. Known limitations
 
-- The response fields of the Seznam Reporter API (`downloaded`, `stored`, `indexed`, `redirected`, `error`, `date`) have
-  not been verified against real data yet; so far the API has only returned 204 (no data). Feedback is welcome.
-- The summary is loaded, but the dashboard takes the current state from the last history record.
 - The site must be reachable from itself at its base URL to submit sitemaps.
 - The statistics cache lives in process memory; with multiple servers, each has its own.
 - The permission name, the module description and the IndexNow key validation message are in Czech only.

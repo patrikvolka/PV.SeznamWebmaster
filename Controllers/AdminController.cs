@@ -94,8 +94,11 @@ public sealed class AdminController : Controller
         {
             var data = await _seznamService.GetReporterDataAsync(refresh);
 
-            model.Summary = data.Summary.Data;
-            model.History = data.History.Data;
+            model.History = ReporterCounts.FromHistory(data.History.Data);
+
+            // Aktuální stav je v souhrnu; když chybí, použije se poslední záznam historie
+            model.Current = ReporterCounts.FromSummary(data.Summary.Data) ?? model.History.LastOrDefault()?.Counts;
+            model.ErrorUrls = ReporterCounts.ErrorUrlsFromSummary(data.Summary.Data);
 
             // Chyba se zobrazí, aby se nezaměnila za „Seznam zatím nemá data“ (např. odmítnutý API klíč)
             model.ReporterError = data.Error;

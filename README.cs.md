@@ -60,6 +60,7 @@ System.Security.Cryptography.Pkcs). Vyšší verze lze vynutit v hostitelské ap
 | `Services/IndexNowUrlCollector.cs` | sběr adres během požadavku a jejich odeslání jedním voláním na konci |
 | `Services/ReporterApiResult.cs` | výsledek volání Seznam Reporter API (`ReporterApiStatus`, data, stavový kód, text chyby) |
 | `Services/ReporterData.cs` | souhrn a historie z Reporter API načtené jedním dotazem (čas načtení, příznak mezipaměti) |
+| `Services/ReporterCounts.cs` | počty stránek podle kategorií: čtení souhrnu a historie z JSON odpovědí |
 | `Services/SeznamApiKeyProtector.cs` | šifrování API klíče v site settings (Data Protection) |
 | `Services/SiteBaseUrl.cs` | základní adresa webu, normalizace adres a kontrola, zda adresa patří k webu |
 | `Filters/SeznamWebmasterFilter.cs` | vložení meta tagu `seznam-wmt` |
@@ -127,6 +128,12 @@ Data Protection (`App_Data/Sites/{tenant}/DataProtection-Keys`) Seznam klíč od
   `PV.SeznamWebmaster.Reporter:{tenant}:{prvních 16 hex SHA-256 API klíče}`, takže změna klíče cache obejde. Ukládá
   se jen, když jsou obě volání `Success` nebo `NoData` (`ReporterApiResult.IsCacheable`); chyby se neukládají a
   předchozí záznam smažou. `forceRefresh` cache přeskočí. Cache je v paměti procesu (na více serverech má každý svou).
+- **Čtení odpovědí (`Services/ReporterCounts`):** aktuální stav je v souhrnu v `documents.{kategorie}.count`
+  (`doc_count`, `content`, `index`, `redirect`, `error`), když chybí, použije se poslední záznam historie. Graf čte
+  z každého záznamu historie `date` a vnořený objekt `counts` (`doc_count`, `content`, `indexed`, `redirected`,
+  `error`; `downloaded` je zastaralý název pro `doc_count`). Chybějící hodnota se zobrazí jako „–“, ne jako 0.
+  Karta „Stránky s chybou“ vypisuje `documents.error.urls` ze souhrnu (vzorek od Seznamu, jen adresy http/https).
+  Popis API: `https://reporter.seznam.cz/wm-api/swagger.json`.
 - User-Agent je `OrchardCore-PV.SeznamWebmaster/{verze}`, verze se bere z `InformationalVersion` sestavení.
 - Síťové chyby a neplatný JSON se logují a služba vrací chybový `IndexNowResult` nebo `ReporterApiResult`, výjimky
   nepropouští.
@@ -220,9 +227,6 @@ Data grafu vkládá view do `<script type="application/json" id="pv-seznam-histo
 
 - `SeznamWebmasterSettingsViewModel` nesmí být `sealed`: `Initialize<T>()` z něj vytváří shape jako dynamickou proxy
   (Castle). U zapečetěné třídy driver spadne a `/Admin/Settings/seznamwebmaster` vrátí 404.
-- Pole odpovědí Seznam Reporter API (`downloaded`, `stored`, `indexed`, `redirected`, `error`, `date`) vycházejí
-  z dokumentace API a zatím nejsou ověřené na skutečných datech (API dosud vracelo jen 204). Souhrn (`Summary`) se
-  načítá, ale přehled zatím zobrazuje stav z posledního záznamu historie.
 - Hromadné odeslání sitemap stahuje sitemapy přes HTTP z vlastního webu: web musí být dostupný sám ze sebe na
   `BaseUrl` (nebo adrese aktuálního požadavku).
 - Typ `SitemapIndex` je v sestavení modulu OrchardCore.Sitemaps, ne v Abstractions. `AdminController` ho proto

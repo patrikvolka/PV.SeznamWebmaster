@@ -229,6 +229,14 @@ msgid "With an error"
 msgstr "S chybou"
 
 msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Pages with an error"
+msgstr "Stránky s chybou"
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
+msgid "Seznam provides only a sample: {0} of {1} addresses are shown."
+msgstr "Seznam poskytuje jen vzorek: zobrazeno {0} z {1} adres."
+
+msgctxt "PV.SeznamWebmaster.Views.Admin.Index"
 msgid "Development of the site over time"
 msgstr "Vývoj webu v čase"
 
