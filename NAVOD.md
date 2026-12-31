@@ -98,7 +98,7 @@ Modul je open source pod licencí [MIT](LICENSE) a nevyžaduje žádný licenčn
 ## 6. Oprávnění
 
 Vše v modulu chrání oprávnění **Spravovat Seznam Webmaster**. Role Administrator ho má automaticky. Jiné roli ho
-přidáte v **Zabezpečení → Role → (role) → Upravit**, v části modulu Seznam Webmaster.
+přidáte v **Řízení přístupu → Role → (role) → Upravit**, v části modulu Seznam Webmaster.
 
 ## 7. Řešení problémů
 
