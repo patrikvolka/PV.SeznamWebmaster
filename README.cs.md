@@ -2,7 +2,7 @@
 
 [English](README.md) · **Čeština**
 
-Modul OrchardCore 3.0.1 (.NET 10) pro vyhledávač Seznam.cz. Vkládá ověřovací meta tag Seznam Webmaster, v administraci
+Modul OrchardCore 3.0.2 (.NET 10) pro vyhledávač Seznam.cz. Vkládá ověřovací meta tag Seznam Webmaster, v administraci
 zobrazuje statistiky indexace ze Seznam Reporter API a odesílá adresy stránek k indexaci přes protokol
 IndexNow (ručně, hromadně ze sitemap a automaticky po publikaci obsahu).
 
@@ -14,7 +14,7 @@ Licence: [MIT](LICENSE).
 
 ## 0. Instalace
 
-Požadavky: Orchard Core 3.0.1, .NET 10.
+Požadavky: Orchard Core 3.0.2, .NET 10.
 
 1. Naklonujte repozitář vedle své hostitelské aplikace Orchard Core.
 2. V projektu hostitelské aplikace přidejte odkaz na modul:
@@ -37,7 +37,7 @@ Požadavky: Orchard Core 3.0.1, .NET 10.
 | Název / kategorie | Seznam Webmaster / SEO |
 | Závislosti v manifestu | `OrchardCore.Settings`, `OrchardCore.Resources`, `OrchardCore.Contents`, `OrchardCore.Sitemaps` |
 | Licence | MIT, bez licenčního klíče |
-| NuGet | `OrchardCore.*` 3.0.1: Admin.Abstractions, Autoroute.Core, ContentManagement, DisplayManagement, Module.Targets, Navigation.Core, ResourceManagement, Settings, Sitemaps.Abstractions. Jiné balíčky ani odkazy na projekty nemá. |
+| NuGet | `OrchardCore.*` 3.0.2: Admin.Abstractions, Autoroute.Core, ContentManagement, DisplayManagement, Module.Targets, Navigation.Core, ResourceManagement, Settings, Sitemaps.Abstractions. Jiné balíčky ani odkazy na projekty nemá. |
 
 Verze modulu se drží verze OrchardCore (`<Version>` v csproj, `Version` v `Manifest.cs`, `SetVersion` u resources).
 Po změnách v modulu se nezvedá.
@@ -211,8 +211,8 @@ Nadpis nastavuje view přes `ViewData["Title"]` a `<h1>` (zónu `Title` administ
 | Název | Soubor | Poznámka |
 | --- | --- | --- |
 | `PV.SeznamWebmaster.ChartJs` | `~/PV.SeznamWebmaster/lib/chart.js/chart.umd.min.js` | Chart.js 4.4.7, CDN jsDelivr s SRI (jen při zapnutém „Use CDN“) |
-| `PV.SeznamWebmaster.Dashboard` | `~/PV.SeznamWebmaster/js/dashboard.js` | graf vývoje, závisí na Chart.js, verze 3.0.1 |
-| `PV.SeznamWebmaster.Settings` | `~/PV.SeznamWebmaster/js/settings.js` | tlačítko **Vygenerovat** u klíče IndexNow v editoru nastavení, verze 3.0.1 |
+| `PV.SeznamWebmaster.Dashboard` | `~/PV.SeznamWebmaster/js/dashboard.js` | graf vývoje, závisí na Chart.js, verze 3.0.2 |
+| `PV.SeznamWebmaster.Settings` | `~/PV.SeznamWebmaster/js/settings.js` | tlačítko **Vygenerovat** u klíče IndexNow v editoru nastavení, verze 3.0.2 |
 
 Tlačítko **Vygenerovat** (`data-pv-generate-key` = id pole, `data-pv-confirm` = lokalizovaný dotaz) vyplní
 32 hexadecimálních znaků ze `crypto.getRandomValues` (128 bitů), což splňuje validaci klíče. Klíč se generuje jen

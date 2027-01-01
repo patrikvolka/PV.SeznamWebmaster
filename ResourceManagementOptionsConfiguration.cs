@@ -27,7 +27,7 @@ public sealed class ResourceManagementOptionsConfiguration : IConfigureOptions<R
     private const string ChartJsVersion = "4.4.7";
 
     /// <summary>Verze vlastních prostředků modulu (= verze OrchardCore).</summary>
-    private const string ModuleVersion = "3.0.1";
+    private const string ModuleVersion = "3.0.2";
 
     private static readonly ResourceManifest _manifest;
 

@@ -2,7 +2,7 @@
 
 **English** · [Čeština](README.cs.md)
 
-An [Orchard Core](https://orchardcore.net) 3.0.1 (.NET 10) module for [Seznam.cz](https://www.seznam.cz), the Czech
+An [Orchard Core](https://orchardcore.net) 3.0.2 (.NET 10) module for [Seznam.cz](https://www.seznam.cz), the Czech
 search engine. It notifies Seznam of content changes through the [IndexNow](https://www.indexnow.org) protocol
 (automatically after publishing, manually, or in bulk from sitemaps), adds the Seznam Webmaster verification meta tag
 and shows indexing statistics from the Seznam Reporter API in the admin.
@@ -18,7 +18,7 @@ License: [MIT](LICENSE).
 
 ## 0. Installation
 
-Requirements: Orchard Core 3.0.1, .NET 10.
+Requirements: Orchard Core 3.0.2, .NET 10.
 
 1. Clone the repository next to your Orchard Core host application.
 2. Add a reference to the module in the host application project:
@@ -40,7 +40,7 @@ Requirements: Orchard Core 3.0.1, .NET 10.
 | Feature ID | `PV.SeznamWebmaster` |
 | Name / category | Seznam Webmaster / SEO |
 | Manifest dependencies | `OrchardCore.Settings`, `OrchardCore.Resources`, `OrchardCore.Contents`, `OrchardCore.Sitemaps` |
-| NuGet | `OrchardCore.*` 3.0.1 only: Admin.Abstractions, Autoroute.Core, ContentManagement, DisplayManagement, Module.Targets, Navigation.Core, ResourceManagement, Settings, Sitemaps.Abstractions |
+| NuGet | `OrchardCore.*` 3.0.2 only: Admin.Abstractions, Autoroute.Core, ContentManagement, DisplayManagement, Module.Targets, Navigation.Core, ResourceManagement, Settings, Sitemaps.Abstractions |
 
 The module version matches the Orchard Core version it is built for. NuGet audit may report vulnerable transitive
 packages of Orchard Core (MySqlConnector, System.Security.Cryptography.Pkcs); you can enforce newer versions in the
